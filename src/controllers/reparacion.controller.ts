@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { Op, ForeignKeyConstraintError } from 'sequelize';
+import { Op, ForeignKeyConstraintError, type WhereOptions} from 'sequelize';
 import { Reparacion, Camion, Acoplado } from '../models/cardinalidades.model.js';
 import { sincronizarEstadoReparacion } from '../services/flota.service.js';
 
@@ -9,6 +9,24 @@ const incluirRelaciones = [
     { model: Camion, as: 'camion', attributes: ['id_camion', 'patente', 'marca', 'modelo'] },
     { model: Acoplado, as: 'acoplado', attributes: ['id_acoplado', 'patente', 'tipo'] },
 ];
+const condicionPorPatente = async (texto: string): Promise<WhereOptions> => {
+    const patron = `%${texto}%`;
+
+    const [camiones, acoplados] = await Promise.all([
+        Camion.findAll({ where: { patente: { [Op.iLike]: patron } }, attributes: ['id_camion'] }),
+        Acoplado.findAll({ where: { patente: { [Op.iLike]: patron } }, attributes: ['id_acoplado'] }),
+    ]);
+
+    const idsCamion = camiones.map((c) => c.getDataValue('id_camion') as number);
+    const idsAcoplado = acoplados.map((a) => a.getDataValue('id_acoplado') as number);
+
+    return {
+        [Op.or]: [
+            { id_camion: { [Op.in]: idsCamion } },
+            { id_acoplado: { [Op.in]: idsAcoplado } },
+        ],
+    };
+};
 
 export const getReparaciones = async (req: Request, res: Response) => {
     try {
@@ -36,29 +54,51 @@ export const getReparaciones = async (req: Request, res: Response) => {
         }
 
         const offset = (page - 1) * limit;
-        const where: Record<string, unknown> = {};
+        const condiciones: WhereOptions[] = [];
 
-        if (req.query.search) {
-            const search = String(req.query.search);
-            where[Op.or as unknown as string] = [
-                { descripcion: { [Op.iLike]: `%${search}%` } },
-            ];
+        const filtrosId = ['id_reparacion', 'id_camion', 'id_acoplado'] as const;
+        for (const campo of filtrosId) {
+            const valor = req.query[campo];
+            if (valor === undefined || valor === '') {
+                continue;
+            }
+
+            const numero = Number(valor);
+            if (!Number.isInteger(numero) || numero <= 0) {
+                res.status(400).json({
+                    msg: `${campo} debe ser un entero positivo`,
+                    code: 400,
+                });
+                return;
+            }
+            condiciones.push({ [campo]: numero });
         }
 
         if (req.query.estado) {
-            where.estado = String(req.query.estado);
+            condiciones.push({ estado: String(req.query.estado) });
         }
 
-        if (req.query.id_camion) {
-            where.id_camion = Number(req.query.id_camion);
+        if (req.query.patente) {
+            condiciones.push(await condicionPorPatente(String(req.query.patente).trim()));
         }
 
-        if (req.query.id_acoplado) {
-            where.id_acoplado = Number(req.query.id_acoplado);
+        if (req.query.search) {
+            const search = String(req.query.search).trim();
+
+            const opciones: WhereOptions[] = [
+                { descripcion: { [Op.iLike]: `%${search}%` } },
+                await condicionPorPatente(search),
+            ];
+
+            if (/^\d+$/.test(search)) {
+                opciones.push({ id_reparacion: Number(search) });
+            }
+
+            condiciones.push({ [Op.or]: opciones });
         }
 
         const { count, rows } = await Reparacion.findAndCountAll({
-            where,
+            where: { [Op.and]: condiciones },
             limit,
             offset,
             order: [[sortBy, order]],

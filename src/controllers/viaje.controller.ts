@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import { Op } from 'sequelize';
 import { Viaje } from '../models/Viaje.js';
+import { Ingreso } from '../models/Ingreso.js';
 import type { ViajeRequest } from '../middlewares/viaje.middleware.js';
 
 export const getViajes = async (req: Request, res: Response) => {
@@ -168,6 +169,13 @@ export const updateViaje = async (req: ViajeRequest, res: Response) => {
             id_chofer,
             id_cliente,
         });
+
+        if (estado && String(estado).toLowerCase() === 'finalizado') {
+            await Ingreso.update(
+                { estado: 'Cobrado' },
+                { where: { id_viaje: viajeExistente.getDataValue('id_viaje') } }
+            );
+        }
 
         res.status(200).json({
             msg: 'Viaje actualizado correctamente',

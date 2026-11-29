@@ -12,6 +12,7 @@ import './models/Reparacion.js';
 import './models/Acoplado.js';
 import './models/Incidencia.js'
 import './models/cardinalidades.model.js';
+import { sincronizarTodas } from './services/flota.service.js';
 
 dotenv.config();
 
@@ -27,6 +28,11 @@ const startServer = async () => {
     
     await sequelize.sync({ alter: true });
     console.log('Tablas sincronizadas correctamente.');
+
+    await sincronizarTodas();
+    setInterval(() => {
+      void sincronizarTodas();
+    }, 60 * 60 * 1000);
 
     app.listen(port, () => {
       console.log(`Servidor corriendo en http://localhost:${port}`);

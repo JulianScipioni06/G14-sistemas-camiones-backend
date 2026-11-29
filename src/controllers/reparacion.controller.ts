@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import { Op, ForeignKeyConstraintError } from 'sequelize';
 import { Reparacion, Camion, Acoplado } from '../models/cardinalidades.model.js';
+import { sincronizarEstadoReparacion } from '../services/flota.service.js';
 
 
 
@@ -154,6 +155,8 @@ export const createReparacion = async (req: Request, res: Response) => {
             id_acoplado,
         });
 
+        await sincronizarEstadoReparacion(id_camion, id_acoplado);
+
         res.status(201).json({
             msg: 'Reparación creada correctamente',
             code: 201,
@@ -221,6 +224,9 @@ export const updateReparacion = async (req: Request, res: Response) => {
             }
         }
 
+        const idCamionAnterior = reparacionExistente.getDataValue('id_camion') as number | null;
+        const idAcopladoAnterior = reparacionExistente.getDataValue('id_acoplado') as number | null;
+
         // PUT reemplaza todo: lo que no viene se pone en null
         await reparacionExistente.update({
             fecha_ingreso,
@@ -231,7 +237,8 @@ export const updateReparacion = async (req: Request, res: Response) => {
             id_camion: id_camion ?? null,
             id_acoplado: id_acoplado ?? null,
         });
-
+        await sincronizarEstadoReparacion(id_camion, id_acoplado);
+        await sincronizarEstadoReparacion(idCamionAnterior, idAcopladoAnterior);
         res.status(200).json({
             msg: 'Reparación actualizada correctamente',
             code: 200,
@@ -266,9 +273,12 @@ export const deleteReparacion = async (req: Request, res: Response) => {
             });
             return;
         }
-
+        const idCamion = reparacionExistente.getDataValue('id_camion') as number | null;
+        const idAcoplado = reparacionExistente.getDataValue('id_acoplado') as number | null;
+        
         await reparacionExistente.destroy();
 
+        await sincronizarEstadoReparacion(idCamion, idAcoplado);
         res.status(200).json({
             msg: 'Reparación eliminada correctamente',
             code: 200,

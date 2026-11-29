@@ -5,7 +5,7 @@ const EN_REPARACION = 'En reparación';
 const EN_VIAJE = 'En viaje';
 const DISPONIBLE = 'Disponible';
 
-const ESTADOS_VIAJE_CERRADO = ['finalizado', 'Finalizado', 'cancelado', 'Cancelado'];
+const ESTADOS_VIAJE_EN_CURSO = ['en_curso', 'En curso'];
 const ESTADOS_VIAJE_CANCELADO = ['cancelado', 'Cancelado'];
 
 export class FlotaError extends Error {
@@ -60,19 +60,31 @@ export const validarReglasViaje = async (params: {
 }) => {
     const { idChofer, idCamion, fechaCarga, idViajeExcluir } = params;
 
-    // 1. Verificar que el chofer no tenga otro viaje activo (en curso / pendiente / asignado)
-    const viajeActivoChofer = await Viaje.findOne({
+    // 1. Verificar que el chofer no esté en_curso ni tenga otro viaje el mismo día
+    const viajeConflictoChofer = await Viaje.findOne({
         where: {
             id_chofer: idChofer,
-            estado: { [Op.notIn]: ESTADOS_VIAJE_CERRADO },
             ...(idViajeExcluir ? { id_viaje: { [Op.ne]: idViajeExcluir } } : {}),
+            [Op.or]: [
+                { estado: { [Op.in]: ESTADOS_VIAJE_EN_CURSO } },
+                {
+                    fecha_carga: fechaCarga,
+                    estado: { [Op.notIn]: ESTADOS_VIAJE_CANCELADO },
+                },
+            ],
         },
     });
 
-    if (viajeActivoChofer) {
+    if (viajeConflictoChofer) {
+        const estConflicto = String(viajeConflictoChofer.getDataValue('estado')).toLowerCase();
+        const motivo =
+            estConflicto === 'en_curso' || estConflicto === 'en curso'
+                ? 'actualmente tiene un viaje en curso'
+                : `ya tiene un viaje asignado para la fecha ${fechaCarga}`;
+
         throw new FlotaError(
             400,
-            `El chofer seleccionado ya tiene un viaje activo (Viaje #${viajeActivoChofer.getDataValue('id_viaje')})`
+            `El chofer seleccionado ${motivo} (Viaje #${viajeConflictoChofer.getDataValue('id_viaje')})`
         );
     }
 
@@ -104,7 +116,7 @@ const recalcular = async (
         return;
     }
 
-    const [reparacionesActivas, viajesActivos] = await Promise.all([
+    const [reparacionesActivas, viajesEnCurso] = await Promise.all([
         Reparacion.count({
             where: {
                 [campoFk]: id,
@@ -115,7 +127,7 @@ const recalcular = async (
         Viaje.count({
             where: {
                 [campoFk]: id,
-                estado: { [Op.notIn]: ESTADOS_VIAJE_CERRADO },
+                estado: { [Op.in]: ESTADOS_VIAJE_EN_CURSO },
             },
         }),
     ]);
@@ -125,7 +137,7 @@ const recalcular = async (
 
     if (reparacionesActivas > 0) {
         nuevoEstado = EN_REPARACION;
-    } else if (viajesActivos > 0) {
+    } else if (viajesEnCurso > 0) {
         nuevoEstado = EN_VIAJE;
     }
 
@@ -150,14 +162,14 @@ export const sincronizarEstadoReparacion = sincronizarEstadoFlota;
 
 export const sincronizarTodas = async () => {
     try {
-        const [reparacionesPendientes, viajesActivos, camionesMarcados, acopladosMarcados] =
+        const [reparacionesPendientes, viajesEnCurso, camionesMarcados, acopladosMarcados] =
             await Promise.all([
                 Reparacion.findAll({
                     where: { estado: { [Op.ne]: 'Finalizada' } },
                     attributes: ['id_camion', 'id_acoplado'],
                 }),
                 Viaje.findAll({
-                    where: { estado: { [Op.notIn]: ESTADOS_VIAJE_CERRADO } },
+                    where: { estado: { [Op.in]: ESTADOS_VIAJE_EN_CURSO } },
                     attributes: ['id_camion', 'id_acoplado'],
                 }),
                 Camion.findAll({
@@ -179,7 +191,7 @@ export const sincronizarTodas = async () => {
             if (idC) idsCamion.add(idC);
             if (idA) idsAcoplado.add(idA);
         }
-        for (const v of viajesActivos) {
+        for (const v of viajesEnCurso) {
             const idC = v.getDataValue('id_camion') as number | null;
             const idA = v.getDataValue('id_acoplado') as number | null;
             if (idC) idsCamion.add(idC);

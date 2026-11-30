@@ -1,836 +1,1408 @@
 {
-    "info": {
-        "name": "Sistema de Camiones G14",
-        "description": "Colección de endpoints CRUD, paginado, filtros y autenticación del Proyecto Prototipo (Grupo 14).",
-        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-    },
-    "variable": [
+  "info": {
+    "_postman_id": "79455860-a975-4129-b487-3d23ce06c899",
+    "name": "Sistema de Camiones G14",
+    "description": "Colección de endpoints CRUD, paginado, filtros y autenticación del Proyecto Prototipo (Grupo 14).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50291970",
+    "_collection_link": "https://go.postman.co/collection/50291970-79455860-a975-4129-b487-3d23ce06c899?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "auth",
+      "item": [
         {
-        "key": "url_backend",
-        "value": "http://localhost:3000/api/v1",
-        "type": "string"
-        },
-        {
-        "key": "token",
-        "value": "",
-        "type": "string"
-        }
-    ],
-    "auth": {
-        "type": "bearer",
-        "bearer": [
-        {
-            "key": "token",
-            "value": "{{token}}",
-            "type": "string"
-        }
-        ]
-    },
-    "item": [
-        {
-        "name": "auth",
-        "item": [
+          "name": "POST login",
+          "event": [
             {
-            "name": "POST login",
-            "event": [
-                {
-                "listen": "test",
-                "script": {
-                    "exec": [
-                    "const res = pm.response.json();",
-                    "if (res && res.data && res.data.token) {",
-                    "    pm.collectionVariables.set('token', res.data.token);",
-                    "}"
-                    ],
-                    "type": "text/javascript"
-                }
-                }
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res && res.data && res.data.token) {",
+                  "    pm.collectionVariables.set('token', res.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
-            "request": {
-                "method": "POST",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"usuario\": \"admin_test\",\n  \"contrasena\": \"1234\"\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/auth/login",
-                "host": ["{{url_backend}}"],
-                "path": ["auth", "login"]
-                }
-            }
-            }
-        ]
-        },
-        {
-        "name": "usuarios",
-        "item": [
-            {
-            "name": "GET lista usuarios",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/usuarios?page=1&limit=10&sortBy=id_usuario&order=DESC&search=",
-                "host": ["{{url_backend}}"],
-                "path": ["usuarios"],
-                "query": [
-                    { "key": "page", "value": "1" },
-                    { "key": "limit", "value": "10" },
-                    { "key": "sortBy", "value": "id_usuario" },
-                    { "key": "order", "value": "DESC" },
-                    { "key": "search", "value": "" }
-                ]
-                }
-            }
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"admin_test\",\n  \"contrasena\": \"1234\"\n}"
             },
-            {
-            "name": "GET usuario",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/usuarios/1",
-                "host": ["{{url_backend}}"],
-                "path": ["usuarios", "1"]
-                }
+            "url": {
+              "raw": "{{url_backend}}/auth/login",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             }
-            },
-            {
-            "name": "POST usuario",
-            "request": {
-                "method": "POST",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"usuario\": \"nuevo_operador\",\n  \"contrasena\": \"1234\",\n  \"rol\": \"operador\"\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/usuarios",
-                "host": ["{{url_backend}}"],
-                "path": ["usuarios"]
-                }
-            }
-            },
-            {
-            "name": "PUT usuario",
-            "request": {
-                "method": "PUT",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"rol\": \"admin\"\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/usuarios/2",
-                "host": ["{{url_backend}}"],
-                "path": ["usuarios", "2"]
-                }
-            }
-            },
-            {
-            "name": "DELETE usuario",
-            "request": {
-                "method": "DELETE",
-                "url": {
-                "raw": "{{url_backend}}/usuarios/4",
-                "host": ["{{url_backend}}"],
-                "path": ["usuarios", "4"]
-                }
-            }
-            }
-        ]
-        },
-        {
-        "name": "choferes",
-        "item": [
-            {
-            "name": "GET lista choferes",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/choferes?page=1&limit=10&sortBy=id_chofer&order=DESC&search=",
-                "host": ["{{url_backend}}"],
-                "path": ["choferes"],
-                "query": [
-                    { "key": "page", "value": "1" },
-                    { "key": "limit", "value": "10" },
-                    { "key": "sortBy", "value": "id_chofer" },
-                    { "key": "order", "value": "DESC" },
-                    { "key": "search", "value": "" }
-                ]
-                }
-            }
-            },
-            {
-            "name": "GET chofer",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/choferes/1",
-                "host": ["{{url_backend}}"],
-                "path": ["choferes", "1"]
-                }
-            }
-            },
-            {
-            "name": "POST chofer",
-            "request": {
-                "method": "POST",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"dni\": \"38456123\",\n  \"nombre_completo\": \"Juan Ignacio Pérez\",\n  \"telefono\": \"291-4455667\",\n  \"domicilio\": \"Mitre 450, Bahía Blanca\",\n  \"email\": \"jperez@logistica.com\",\n  \"vencimiento_carnet\": \"2028-06-30\",\n  \"id_usuario\": 3\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/choferes",
-                "host": ["{{url_backend}}"],
-                "path": ["choferes"]
-                }
-            }
-            },
-            {
-            "name": "PUT chofer",
-            "request": {
-                "method": "PUT",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"telefono\": \"291-5001122\"\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/choferes/1",
-                "host": ["{{url_backend}}"],
-                "path": ["choferes", "1"]
-                }
-            }
-            },
-            {
-            "name": "DELETE chofer",
-            "request": {
-                "method": "DELETE",
-                "url": {
-                "raw": "{{url_backend}}/choferes/2",
-                "host": ["{{url_backend}}"],
-                "path": ["choferes", "2"]
-                }
-            }
-            }
-        ]
-        },
-        {
-        "name": "camiones",
-        "item": [
-            {
-            "name": "GET lista camiones",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/camiones?page=1&limit=10&sortBy=id_camion&order=DESC&search=",
-                "host": ["{{url_backend}}"],
-                "path": ["camiones"],
-                "query": [
-                    { "key": "page", "value": "1" },
-                    { "key": "limit", "value": "10" },
-                    { "key": "sortBy", "value": "id_camion" },
-                    { "key": "order", "value": "DESC" },
-                    { "key": "search", "value": "" }
-                ]
-                }
-            }
-            },
-            {
-            "name": "GET camion",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/camiones/1",
-                "host": ["{{url_backend}}"],
-                "path": ["camiones", "1"]
-                }
-            }
-            },
-            {
-            "name": "POST camion",
-            "request": {
-                "method": "POST",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"patente\": \"AG 712 RT\",\n  \"marca\": \"Scania\",\n  \"modelo\": \"G410\",\n  \"capacidad\": 28000,\n  \"tara\": 8100,\n  \"estado\": \"disponible\",\n  \"kms_recorridos\": 45000,\n  \"vencimiento_vtv\": \"2027-10-15\",\n  \"vencimiento_seguro\": \"2027-09-01\"\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/camiones",
-                "host": ["{{url_backend}}"],
-                "path": ["camiones"]
-                }
-            }
-            },
-            {
-            "name": "PUT camion",
-            "request": {
-                "method": "PUT",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"estado\": \"en_viaje\",\n  \"kms_recorridos\": 143200\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/camiones/1",
-                "host": ["{{url_backend}}"],
-                "path": ["camiones", "1"]
-                }
-            }
-            },
-            {
-            "name": "DELETE camion",
-            "request": {
-                "method": "DELETE",
-                "url": {
-                "raw": "{{url_backend}}/camiones/3",
-                "host": ["{{url_backend}}"],
-                "path": ["camiones", "3"]
-                }
-            }
-            }
-        ]
-        },
-        {
-        "name": "acoplados",
-        "item": [
-            {
-            "name": "GET lista acoplados",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/acoplados?page=1&limit=10&sortBy=id_acoplado&order=DESC&search=",
-                "host": ["{{url_backend}}"],
-                "path": ["acoplados"],
-                "query": [
-                    { "key": "page", "value": "1" },
-                    { "key": "limit", "value": "10" },
-                    { "key": "sortBy", "value": "id_acoplado" },
-                    { "key": "order", "value": "DESC" },
-                    { "key": "search", "value": "" }
-                ]
-                }
-            }
-            },
-            {
-            "name": "GET acoplado",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/acoplados/1",
-                "host": ["{{url_backend}}"],
-                "path": ["acoplados", "1"]
-                }
-            }
-            },
-            {
-            "name": "POST acoplado",
-            "request": {
-                "method": "POST",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"patente\": \"AG 889 LP\",\n  \"tipo\": \"Tolva Cerealera\",\n  \"capacidad\": 26000,\n  \"tara\": 5750,\n  \"estado\": \"disponible\",\n  \"vencimiento_vtv\": \"2027-08-20\",\n  \"vencimiento_seguro\": \"2027-07-30\"\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/acoplados",
-                "host": ["{{url_backend}}"],
-                "path": ["acoplados"]
-                }
-            }
-            },
-            {
-            "name": "PUT acoplado",
-            "request": {
-                "method": "PUT",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"estado\": \"en_taller\"\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/acoplados/1",
-                "host": ["{{url_backend}}"],
-                "path": ["acoplados", "1"]
-                }
-            }
-            },
-            {
-            "name": "DELETE acoplado",
-            "request": {
-                "method": "DELETE",
-                "url": {
-                "raw": "{{url_backend}}/acoplados/2",
-                "host": ["{{url_backend}}"],
-                "path": ["acoplados", "2"]
-                }
-            }
-            }
-        ]
-        },
-        {
-        "name": "clientes",
-        "item": [
-            {
-            "name": "GET lista clientes",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/clientes?page=1&limit=10&sortBy=id_cliente&order=DESC&search=",
-                "host": ["{{url_backend}}"],
-                "path": ["clientes"],
-                "query": [
-                    { "key": "page", "value": "1" },
-                    { "key": "limit", "value": "10" },
-                    { "key": "sortBy", "value": "id_cliente" },
-                    { "key": "order", "value": "DESC" },
-                    { "key": "search", "value": "" }
-                ]
-                }
-            }
-            },
-            {
-            "name": "GET cliente",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/clientes/1",
-                "host": ["{{url_backend}}"],
-                "path": ["clientes", "1"]
-                }
-            }
-            },
-            {
-            "name": "POST cliente",
-            "request": {
-                "method": "POST",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"razon_social\": \"Cereales del Sur S.A.\",\n  \"cuit\": \"30-71556677-4\",\n  \"direccion\": \"Ruta 3 Km 690, Bahía Blanca\",\n  \"telefono\": \"291-4891122\",\n  \"email\": \"logistica@cerealesdelsur.com.ar\"\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/clientes",
-                "host": ["{{url_backend}}"],
-                "path": ["clientes"]
-                }
-            }
-            },
-            {
-            "name": "PUT cliente",
-            "request": {
-                "method": "PUT",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"telefono\": \"291-4889900\"\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/clientes/1",
-                "host": ["{{url_backend}}"],
-                "path": ["clientes", "1"]
-                }
-            }
-            },
-            {
-            "name": "DELETE cliente",
-            "request": {
-                "method": "DELETE",
-                "url": {
-                "raw": "{{url_backend}}/clientes/3",
-                "host": ["{{url_backend}}"],
-                "path": ["clientes", "3"]
-                }
-            }
-            }
-        ]
-        },
-        {
-        "name": "viajes",
-        "item": [
-            {
-            "name": "GET lista viajes",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/viajes?page=1&limit=10&sortBy=id_viaje&order=DESC&search=",
-                "host": ["{{url_backend}}"],
-                "path": ["viajes"],
-                "query": [
-                    { "key": "page", "value": "1" },
-                    { "key": "limit", "value": "10" },
-                    { "key": "sortBy", "value": "id_viaje" },
-                    { "key": "order", "value": "DESC" },
-                    { "key": "search", "value": "" }
-                ]
-                }
-            }
-            },
-            {
-            "name": "GET viaje",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/viajes/1",
-                "host": ["{{url_backend}}"],
-                "path": ["viajes", "1"]
-                }
-            }
-            },
-            {
-            "name": "POST viaje",
-            "request": {
-                "method": "POST",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"fecha_carga\": \"2026-12-01\",\n  \"remito\": \"0001-00004530\",\n  \"kgs\": 27500,\n  \"kms_recorridos\": 410,\n  \"destino\": \"Puerto Ingeniero White\",\n  \"estado\": \"pendiente\",\n  \"id_camion\": 1,\n  \"id_acoplado\": 1,\n  \"id_chofer\": 1,\n  \"id_cliente\": 1\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/viajes",
-                "host": ["{{url_backend}}"],
-                "path": ["viajes"]
-                }
-            }
-            },
-            {
-            "name": "PUT viaje",
-            "request": {
-                "method": "PUT",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"estado\": \"finalizado\"\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/viajes/2",
-                "host": ["{{url_backend}}"],
-                "path": ["viajes", "2"]
-                }
-            }
-            },
-            {
-            "name": "DELETE viaje",
-            "request": {
-                "method": "DELETE",
-                "url": {
-                "raw": "{{url_backend}}/viajes/3",
-                "host": ["{{url_backend}}"],
-                "path": ["viajes", "3"]
-                }
-            }
-            }
-        ]
-        },
-        {
-        "name": "reparaciones",
-        "item": [
-            {
-            "name": "GET lista reparaciones",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/reparaciones?page=1&limit=10&sortBy=id_reparacion&order=DESC&search=",
-                "host": ["{{url_backend}}"],
-                "path": ["reparaciones"],
-                "query": [
-                    { "key": "page", "value": "1" },
-                    { "key": "limit", "value": "10" },
-                    { "key": "sortBy", "value": "id_reparacion" },
-                    { "key": "order", "value": "DESC" },
-                    { "key": "search", "value": "" }
-                ]
-                }
-            }
-            },
-            {
-            "name": "GET reparacion",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/reparaciones/1",
-                "host": ["{{url_backend}}"],
-                "path": ["reparaciones", "1"]
-                }
-            }
-            },
-            {
-            "name": "POST reparacion",
-            "request": {
-                "method": "POST",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"fecha_ingreso\": \"2026-12-01\",\n  \"fecha_reparado\": null,\n  \"costo\": 145000,\n  \"descripcion\": \"Service general de filtros y lubricantes\",\n  \"estado\": \"en_proceso\",\n  \"id_camion\": 1,\n  \"id_acoplado\": null\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/reparaciones",
-                "host": ["{{url_backend}}"],
-                "path": ["reparaciones"]
-                }
-            }
-            },
-            {
-            "name": "PUT reparacion",
-            "request": {
-                "method": "PUT",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"fecha_reparado\": \"2026-12-02\",\n  \"estado\": \"finalizada\"\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/reparaciones/1",
-                "host": ["{{url_backend}}"],
-                "path": ["reparaciones", "1"]
-                }
-            }
-            },
-            {
-            "name": "DELETE reparacion",
-            "request": {
-                "method": "DELETE",
-                "url": {
-                "raw": "{{url_backend}}/reparaciones/2",
-                "host": ["{{url_backend}}"],
-                "path": ["reparaciones", "2"]
-                }
-            }
-            }
-        ]
-        },
-        {
-        "name": "ingresos",
-        "item": [
-            {
-            "name": "GET lista ingresos",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/ingresos?page=1&limit=10&sortBy=id_ingreso&order=DESC&search=",
-                "host": ["{{url_backend}}"],
-                "path": ["ingresos"],
-                "query": [
-                    { "key": "page", "value": "1" },
-                    { "key": "limit", "value": "10" },
-                    { "key": "sortBy", "value": "id_ingreso" },
-                    { "key": "order", "value": "DESC" },
-                    { "key": "search", "value": "" }
-                ]
-                }
-            }
-            },
-            {
-            "name": "GET ingreso",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/ingresos/1",
-                "host": ["{{url_backend}}"],
-                "path": ["ingresos", "1"]
-                }
-            }
-            },
-            {
-            "name": "POST ingreso",
-            "request": {
-                "method": "POST",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"id_viaje\": 1,\n  \"id_cliente\": 1,\n  \"concepto\": \"Flete cerealero Remito 0001-00004530\",\n  \"monto\": 1180000,\n  \"fecha\": \"2026-12-01\",\n  \"metodo_pago\": \"Transferencia\",\n  \"estado\": \"cobrado\"\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/ingresos",
-                "host": ["{{url_backend}}"],
-                "path": ["ingresos"]
-                }
-            }
-            },
-            {
-            "name": "PUT ingreso",
-            "request": {
-                "method": "PUT",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"estado\": \"cobrado\"\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/ingresos/2",
-                "host": ["{{url_backend}}"],
-                "path": ["ingresos", "2"]
-                }
-            }
-            },
-            {
-            "name": "DELETE ingreso",
-            "request": {
-                "method": "DELETE",
-                "url": {
-                "raw": "{{url_backend}}/ingresos/2",
-                "host": ["{{url_backend}}"],
-                "path": ["ingresos", "2"]
-                }
-            }
-            }
-        ]
-        },
-        {
-        "name": "gastos",
-        "item": [
-            {
-            "name": "GET lista gastos",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/gastos?page=1&limit=10&sortBy=id_gasto&order=DESC&search=",
-                "host": ["{{url_backend}}"],
-                "path": ["gastos"],
-                "query": [
-                    { "key": "page", "value": "1" },
-                    { "key": "limit", "value": "10" },
-                    { "key": "sortBy", "value": "id_gasto" },
-                    { "key": "order", "value": "DESC" },
-                    { "key": "search", "value": "" }
-                ]
-                }
-            }
-            },
-            {
-            "name": "GET gasto",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/gastos/1",
-                "host": ["{{url_backend}}"],
-                "path": ["gastos", "1"]
-                }
-            }
-            },
-            {
-            "name": "POST gasto",
-            "request": {
-                "method": "POST",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"categoria\": \"Combustible\",\n  \"descripcion\": \"Carga gasoil estación YPF\",\n  \"monto\": 340000,\n  \"fecha\": \"2026-12-01\",\n  \"estado\": \"pagado\",\n  \"id_camion\": 1,\n  \"id_viaje\": 1,\n  \"id_acoplado\": null,\n  \"id_reparacion\": null\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/gastos",
-                "host": ["{{url_backend}}"],
-                "path": ["gastos"]
-                }
-            }
-            },
-            {
-            "name": "PUT gasto",
-            "request": {
-                "method": "PUT",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"estado\": \"pagado\"\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/gastos/2",
-                "host": ["{{url_backend}}"],
-                "path": ["gastos", "2"]
-                }
-            }
-            },
-            {
-            "name": "DELETE gasto",
-            "request": {
-                "method": "DELETE",
-                "url": {
-                "raw": "{{url_backend}}/gastos/3",
-                "host": ["{{url_backend}}"],
-                "path": ["gastos", "3"]
-                }
-            }
-            }
-        ]
-        },
-        {
-        "name": "incidencias",
-        "item": [
-            {
-            "name": "GET lista incidencias",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/incidencias?page=1&limit=10&sortBy=id_incidencia&order=DESC&search=",
-                "host": ["{{url_backend}}"],
-                "path": ["incidencias"],
-                "query": [
-                    { "key": "page", "value": "1" },
-                    { "key": "limit", "value": "10" },
-                    { "key": "sortBy", "value": "id_incidencia" },
-                    { "key": "order", "value": "DESC" },
-                    { "key": "search", "value": "" }
-                ]
-                }
-            }
-            },
-            {
-            "name": "GET incidencia",
-            "request": {
-                "method": "GET",
-                "url": {
-                "raw": "{{url_backend}}/incidencias/1",
-                "host": ["{{url_backend}}"],
-                "path": ["incidencias", "1"]
-                }
-            }
-            },
-            {
-            "name": "POST incidencia",
-            "request": {
-                "method": "POST",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"descripcion\": \"Demora en balanza de descarga por control documental\",\n  \"fecha_hora\": \"2026-12-01T14:30:00.000Z\",\n  \"id_viaje\": 1\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/incidencias",
-                "host": ["{{url_backend}}"],
-                "path": ["incidencias"]
-                }
-            }
-            },
-            {
-            "name": "PUT incidencia",
-            "request": {
-                "method": "PUT",
-                "header": [{ "key": "Content-Type", "value": "application/json" }],
-                "body": {
-                "mode": "raw",
-                "raw": "{\n  \"descripcion\": \"Neumático reemplazado y viaje reanudado sin novedades\"\n}"
-                },
-                "url": {
-                "raw": "{{url_backend}}/incidencias/2",
-                "host": ["{{url_backend}}"],
-                "path": ["incidencias", "2"]
-                }
-            }
-            },
-            {
-            "name": "DELETE incidencia",
-            "request": {
-                "method": "DELETE",
-                "url": {
-                "raw": "{{url_backend}}/incidencias/2",
-                "host": ["{{url_backend}}"],
-                "path": ["incidencias", "2"]
-                }
-            }
-            }
-        ]
+          },
+          "response": []
         }
+      ]
+    },
+    {
+      "name": "usuarios",
+      "item": [
+        {
+          "name": "GET lista usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/usuarios?page=1&limit=10&sortBy=id_usuario&order=DESC&search=",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "usuarios"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "id_usuario"
+                },
+                {
+                  "key": "order",
+                  "value": "DESC"
+                },
+                {
+                  "key": "search",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/usuarios/1",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "usuarios",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"nuevo_operador\",\n  \"contrasena\": \"1234\",\n  \"rol\": \"operador\"\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/usuarios",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT usuario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rol\": \"admin\"\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/usuarios/2",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "usuarios",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE usuario",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/usuarios/4",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "usuarios",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "choferes",
+      "item": [
+        {
+          "name": "GET lista choferes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/choferes?page=1&limit=10&sortBy=id_chofer&order=DESC&search=",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "choferes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "id_chofer"
+                },
+                {
+                  "key": "order",
+                  "value": "DESC"
+                },
+                {
+                  "key": "search",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET chofer",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/choferes/1",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "choferes",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST chofer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"38456123\",\n  \"nombre_completo\": \"Juan Ignacio Pérez\",\n  \"telefono\": \"291-4455667\",\n  \"domicilio\": \"Mitre 450, Bahía Blanca\",\n  \"email\": \"jperez@logistica.com\",\n  \"vencimiento_carnet\": \"2028-06-30\",\n  \"id_usuario\": 3\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/choferes",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "choferes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT chofer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"telefono\": \"291-5001122\"\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/choferes/1",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "choferes",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE chofer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/choferes/2",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "choferes",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "camiones",
+      "item": [
+        {
+          "name": "GET lista camiones",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/camiones?page=1&limit=10&sortBy=id_camion&order=DESC&search=",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "camiones"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "id_camion"
+                },
+                {
+                  "key": "order",
+                  "value": "DESC"
+                },
+                {
+                  "key": "search",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET camion",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/camiones/1",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "camiones",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST camion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patente\": \"AG 712 RT\",\n  \"marca\": \"Scania\",\n  \"modelo\": \"G410\",\n  \"capacidad\": 28000,\n  \"tara\": 8100,\n  \"estado\": \"disponible\",\n  \"kms_recorridos\": 45000,\n  \"vencimiento_vtv\": \"2027-10-15\",\n  \"vencimiento_seguro\": \"2027-09-01\"\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/camiones",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "camiones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT camion",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"en_viaje\",\n  \"kms_recorridos\": 143200\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/camiones/1",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "camiones",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE camion",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/camiones/3",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "camiones",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "acoplados",
+      "item": [
+        {
+          "name": "GET lista acoplados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/acoplados?page=1&limit=10&sortBy=id_acoplado&order=DESC&search=",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "acoplados"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "id_acoplado"
+                },
+                {
+                  "key": "order",
+                  "value": "DESC"
+                },
+                {
+                  "key": "search",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET acoplado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/acoplados/1",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "acoplados",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST acoplado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patente\": \"AG 889 LP\",\n  \"tipo\": \"Tolva Cerealera\",\n  \"capacidad\": 26000,\n  \"tara\": 5750,\n  \"estado\": \"disponible\",\n  \"vencimiento_vtv\": \"2027-08-20\",\n  \"vencimiento_seguro\": \"2027-07-30\"\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/acoplados",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "acoplados"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT acoplado",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"en_taller\"\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/acoplados/1",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "acoplados",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE acoplado",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/acoplados/2",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "acoplados",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "clientes",
+      "item": [
+        {
+          "name": "GET lista clientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/clientes?page=1&limit=10&sortBy=id_cliente&order=DESC&search=",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "clientes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "id_cliente"
+                },
+                {
+                  "key": "order",
+                  "value": "DESC"
+                },
+                {
+                  "key": "search",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET cliente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/clientes/1",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "clientes",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"razon_social\": \"Cereales del Sur S.A.\",\n  \"cuit\": \"30-71556677-4\",\n  \"direccion\": \"Ruta 3 Km 690, Bahía Blanca\",\n  \"telefono\": \"291-4891122\",\n  \"email\": \"logistica@cerealesdelsur.com.ar\"\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/clientes",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT cliente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"telefono\": \"291-4889900\"\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/clientes/1",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "clientes",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/clientes/3",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "clientes",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "viajes",
+      "item": [
+        {
+          "name": "GET lista viajes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/viajes?page=1&limit=10&sortBy=id_viaje&order=DESC&search=",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "viajes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "id_viaje"
+                },
+                {
+                  "key": "order",
+                  "value": "DESC"
+                },
+                {
+                  "key": "search",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET viaje",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/viajes/1",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "viajes",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST viaje",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha_carga\": \"2026-12-01\",\n  \"remito\": \"0001-00004530\",\n  \"kgs\": 27500,\n  \"kms_recorridos\": 410,\n  \"destino\": \"Puerto Ingeniero White\",\n  \"estado\": \"pendiente\",\n  \"id_camion\": 1,\n  \"id_acoplado\": 1,\n  \"id_chofer\": 1,\n  \"id_cliente\": 1\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/viajes",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "viajes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT viaje",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"finalizado\"\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/viajes/2",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "viajes",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE viaje",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/viajes/3",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "viajes",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "reparaciones",
+      "item": [
+        {
+          "name": "GET lista reparaciones",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/reparaciones?page=1&limit=10&sortBy=id_reparacion&order=DESC&search=",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "reparaciones"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "id_reparacion"
+                },
+                {
+                  "key": "order",
+                  "value": "DESC"
+                },
+                {
+                  "key": "search",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET reparacion",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/reparaciones/1",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "reparaciones",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST reparacion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha_ingreso\": \"2026-12-01\",\n  \"fecha_reparado\": null,\n  \"costo\": 145000,\n  \"descripcion\": \"Service general de filtros y lubricantes\",\n  \"estado\": \"en_proceso\",\n  \"id_camion\": 1,\n  \"id_acoplado\": null\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/reparaciones",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "reparaciones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT reparacion",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha_reparado\": \"2026-12-02\",\n  \"estado\": \"finalizada\"\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/reparaciones/1",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "reparaciones",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE reparacion",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/reparaciones/2",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "reparaciones",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ingresos",
+      "item": [
+        {
+          "name": "GET lista ingresos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/ingresos?page=1&limit=10&sortBy=id_ingreso&order=DESC&search=",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "ingresos"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "id_ingreso"
+                },
+                {
+                  "key": "order",
+                  "value": "DESC"
+                },
+                {
+                  "key": "search",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET ingreso",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/ingresos/1",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "ingresos",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST ingreso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_viaje\": 1,\n  \"id_cliente\": 1,\n  \"concepto\": \"Flete cerealero Remito 0001-00004530\",\n  \"monto\": 1180000,\n  \"fecha\": \"2026-12-01\",\n  \"metodo_pago\": \"Transferencia\",\n  \"estado\": \"cobrado\"\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/ingresos",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "ingresos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT ingreso",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"cobrado\"\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/ingresos/2",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "ingresos",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE ingreso",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/ingresos/2",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "ingresos",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "gastos",
+      "item": [
+        {
+          "name": "GET lista gastos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/gastos?page=1&limit=10&sortBy=id_gasto&order=DESC&search=",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "gastos"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "id_gasto"
+                },
+                {
+                  "key": "order",
+                  "value": "DESC"
+                },
+                {
+                  "key": "search",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET gasto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/gastos/1",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "gastos",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST gasto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoria\": \"Combustible\",\n  \"descripcion\": \"Carga gasoil estación YPF\",\n  \"monto\": 340000,\n  \"fecha\": \"2026-12-01\",\n  \"estado\": \"pagado\",\n  \"id_camion\": 1,\n  \"id_viaje\": 1,\n  \"id_acoplado\": null,\n  \"id_reparacion\": null\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/gastos",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "gastos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT gasto",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"pagado\"\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/gastos/2",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "gastos",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE gasto",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/gastos/3",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "gastos",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "incidencias",
+      "item": [
+        {
+          "name": "GET lista incidencias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/incidencias?page=1&limit=10&sortBy=id_incidencia&order=DESC&search=",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "incidencias"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "id_incidencia"
+                },
+                {
+                  "key": "order",
+                  "value": "DESC"
+                },
+                {
+                  "key": "search",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET incidencia",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/incidencias/1",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "incidencias",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST incidencia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcion\": \"Demora en balanza de descarga por control documental\",\n  \"fecha_hora\": \"2026-12-01T14:30:00.000Z\",\n  \"id_viaje\": 1\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/incidencias",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "incidencias"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT incidencia",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcion\": \"Neumático reemplazado y viaje reanudado sin novedades\"\n}"
+            },
+            "url": {
+              "raw": "{{url_backend}}/incidencias/2",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "incidencias",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE incidencia",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/incidencias/2",
+              "host": [
+                "{{url_backend}}"
+              ],
+              "path": [
+                "incidencias",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
     ]
+  },
+  "variable": [
+    {
+      "key": "url_backend",
+      "value": "http://localhost:3000/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
 }

@@ -143,7 +143,28 @@ export const updateUsuario = async (req: Request, res: Response) => {
         }
 
         const { usuario, contrasena, rol } = req.body;
-        await usuarioExistente.update({ usuario, contrasena, rol });
+
+        let usuarioActual = String(usuarioExistente.getDataValue('usuario'));
+        if (usuario && String(usuario).trim() !== '') {
+            usuarioActual = String(usuario).trim();
+        }
+
+        let rolActual = String(usuarioExistente.getDataValue('rol'));
+        if (rol && String(rol).trim() !== '') {
+            rolActual = String(rol).trim();
+        }
+
+        let passwordParaGuardar = String(usuarioExistente.getDataValue('contrasena'));
+        if (contrasena && String(contrasena).trim() !== '') {
+            const salt = await bcrypt.genSalt(10);
+            passwordParaGuardar = await bcrypt.hash(String(contrasena), salt);
+        }
+
+        await usuarioExistente.update({
+            usuario: usuarioActual,
+            contrasena: passwordParaGuardar,
+            rol: rolActual,
+        });
 
         res.status(200).json({
             msg: 'Usuario actualizado correctamente',
@@ -151,7 +172,7 @@ export const updateUsuario = async (req: Request, res: Response) => {
             data: {
                 id_usuario: usuarioExistente.getDataValue('id_usuario'),
                 usuario: usuarioExistente.getDataValue('usuario'),
-                rol: usuarioExistente.getDataValue('rol'),
+                rol: usuarioActual,
             },
         });
     } catch (error) {
